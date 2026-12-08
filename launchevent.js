@@ -43,6 +43,10 @@ var SIG = {
   }
 };
 
+/* Mihai schreibt mit der Dispo-Signatur (wie in der Exchange-Regel) */
+SIG["dispo@ldstransporte.at"].mail = "dispo@ldstransporte.at";
+SIG["m.badic@ldstransporte.at"] = SIG["dispo@ldstransporte.at"];
+
 function row(style, inner) {
   return '<tr><td align="center"' + (style ? ' style="' + style + '"' : "") + ">" + inner + "</td></tr>";
 }
@@ -59,7 +63,7 @@ function buildSignature(addr) {
   for (i = 0; i < s.role.length; i++) {
     role += '<font color="#' + s.role[i][0] + '">' + s.role[i][1] + "</font>";
   }
-  var list = s.rows.concat([["E-Mail", link("mailto:" + addr, addr, "#888888")]]);
+  var list = s.rows.concat([["E-Mail", link("mailto:" + (s.mail || addr), s.mail || addr, "#888888")]]);
   for (i = 0; i < list.length; i++) {
     rows += '<tr><td style="' + C + 'padding-right:6px">' + list[i][0] + '</td><td align="right" style="' + C +
       'white-space:nowrap">' + list[i][1] + "</td></tr>";
